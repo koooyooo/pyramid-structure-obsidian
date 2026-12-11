@@ -83,6 +83,23 @@ It has no effect on `minimal` (no borders) or on `sketch` / `pen` (hand-drawn li
 - A setting to use a different skin and mode only when copying as PNG (e.g. work in dark mode but copy with light, exporting on a white background)
 - A button at the top right of the block copies the diagram to the clipboard as PNG (without the `+N hidden` badges)
 
+## Installation
+
+The plugin is not in Community plugins yet. Install it from GitHub Releases.
+
+### From GitHub Releases
+
+1. Download `pyramid-structure.zip` from the [latest release](https://github.com/koooyooo/pyramid-structure-obsidian/releases/latest) and extract it. It contains `main.js`, `manifest.json` and `styles.css`.
+2. Put those three files in `<vault>/.obsidian/plugins/pyramid-structure/` (create the folder if needed; `.obsidian` is hidden, so show hidden files first).
+3. Reload Obsidian and enable "Pyramid Structure" under Settings → Community plugins.
+
+To update, replace the three files with the ones from the new release. Your settings (`data.json`) are kept.
+
+### BRAT
+
+1. Install and enable [BRAT](https://github.com/TfTHacker/obsidian42-brat).
+2. **Settings → BRAT → Add Beta plugin** → `koooyooo/pyramid-structure-obsidian`.
+
 ## Development
 
 ```sh

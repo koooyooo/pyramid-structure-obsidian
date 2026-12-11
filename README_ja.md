@@ -83,6 +83,23 @@ root:
 - PNG コピー時だけ別のスキン・モードを使う設定（例: ダークモードで作業していても、コピーは light にして白背景で書き出す）
 - ブロック右上のボタンで PNG をクリップボードへコピー（`+N hidden` バッジは出力しない）
 
+## インストール
+
+コミュニティプラグインにはまだ登録していません。GitHub Releases からインストールしてください。
+
+### GitHub Releases から
+
+1. [最新のリリース](https://github.com/koooyooo/pyramid-structure-obsidian/releases/latest) から `pyramid-structure.zip` をダウンロードして展開します。中身は `main.js`・`manifest.json`・`styles.css` です。
+2. この 3 ファイルを `<vault>/.obsidian/plugins/pyramid-structure/` に置きます（フォルダがなければ作成します。`.obsidian` は隠しフォルダなので、隠しファイルを表示してから操作してください）。
+3. Obsidian を再読み込みし、設定 → コミュニティプラグインで「Pyramid Structure」を有効にします。
+
+更新するときは、新しいリリースの 3 ファイルで置き換えてください。設定（`data.json`）はそのまま残ります。
+
+### BRAT
+
+1. [BRAT](https://github.com/TfTHacker/obsidian42-brat) をインストールして有効にします。
+2. **設定 → BRAT → Add Beta plugin** で `koooyooo/pyramid-structure-obsidian` を追加します。
+
 ## 開発
 
 ```sh
