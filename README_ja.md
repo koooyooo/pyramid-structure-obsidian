@@ -99,7 +99,23 @@ root:
 
 ## インストール
 
-コミュニティプラグインにはまだ登録していません。GitHub Releases からインストールしてください。
+コミュニティプラグインにはまだ登録していません。BRAT を使う方法（おすすめ。デスクトップでもスマホでも使え、更新も自動）か、GitHub Releases から手でファイルを置く方法でインストールしてください。
+
+### BRAT を使う（おすすめ）
+
+[BRAT](https://github.com/TfTHacker/obsidian42-brat)（Beta Reviewers Auto-update Tester）は、GitHub のリポジトリから直接プラグインを入れるためのプラグインです。
+
+1. Obsidian の **設定 → コミュニティプラグイン** を開き、**制限モード** がオンならオフにします。
+2. **閲覧** から **BRAT**（作者 TfTHacker）を検索し、**インストール** して **有効化** します。
+3. **設定 → BRAT** を開き、**Add Beta plugin** を選びます。
+4. リポジトリに `koooyooo/pyramid-structure-obsidian`（または `https://github.com/koooyooo/pyramid-structure-obsidian`）を入力し、バージョンは最新のまま、**Enable after installing the plugin** をオンにします。
+5. **Add Plugin** を選びます。**設定 → コミュニティプラグイン** に「Pyramid Structure」が表示されるので、有効になっていなければ有効にします。
+
+更新：**設定 → BRAT** で Obsidian の起動時に更新を確認するよう設定できます。コマンドパレットから **BRAT: Check for updates to all beta plugins and UPDATE** を実行しても更新できます。
+
+スマホ・タブレットでも手順は同じです。端末ごとに BRAT を入れるか、Obsidian Sync などで `.obsidian/plugins` フォルダを同期してください。
+
+プレリリース（`x.y.z-beta.N`）を試すときは、手順 4 で最新版の代わりにそのバージョンを選びます。
 
 ### GitHub Releases から
 
@@ -108,11 +124,6 @@ root:
 3. Obsidian を再読み込みし、設定 → コミュニティプラグインで「Pyramid Structure」を有効にします。
 
 更新するときは、新しいリリースの 3 ファイルで置き換えてください。設定（`data.json`）はそのまま残ります。
-
-### BRAT
-
-1. [BRAT](https://github.com/TfTHacker/obsidian42-brat) をインストールして有効にします。
-2. **設定 → BRAT → Add Beta plugin** で `koooyooo/pyramid-structure-obsidian` を追加します。
 
 ## 開発
 

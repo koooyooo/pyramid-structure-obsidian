@@ -99,7 +99,23 @@ The plugin works entirely offline. It makes no network requests and sends no tel
 
 ## Installation
 
-The plugin is not in Community plugins yet. Install it from GitHub Releases.
+The plugin is not in Community plugins yet. Install it with BRAT (recommended; works on desktop and mobile, and keeps the plugin up to date) or from GitHub Releases by hand.
+
+### With BRAT (recommended)
+
+[BRAT](https://github.com/TfTHacker/obsidian42-brat) (Beta Reviewers Auto-update Tester) installs plugins straight from a GitHub repository.
+
+1. In Obsidian, open **Settings → Community plugins** and turn off **Restricted mode** if it is on.
+2. Select **Browse**, search for **BRAT** (by TfTHacker), then **Install** and **Enable** it.
+3. Open **Settings → BRAT** and select **Add Beta plugin**.
+4. Enter the repository `koooyooo/pyramid-structure-obsidian` (or `https://github.com/koooyooo/pyramid-structure-obsidian`), keep the latest version selected, and turn on **Enable after installing the plugin**.
+5. Select **Add Plugin**. "Pyramid Structure" now appears under **Settings → Community plugins**; enable it there if it is not enabled yet.
+
+Updates: BRAT can check for updates when Obsidian starts (an option in **Settings → BRAT**), or run the command **BRAT: Check for updates to all beta plugins and UPDATE** from the command palette.
+
+On a phone or tablet the steps are the same. Install BRAT on each device, or sync the `.obsidian/plugins` folder with Obsidian Sync or your own sync.
+
+To try a pre-release (`x.y.z-beta.N`), pick that version in step 4 instead of the latest one.
 
 ### From GitHub Releases
 
@@ -108,11 +124,6 @@ The plugin is not in Community plugins yet. Install it from GitHub Releases.
 3. Reload Obsidian and enable "Pyramid Structure" under Settings → Community plugins.
 
 To update, replace the three files with the ones from the new release. Your settings (`data.json`) are kept.
-
-### BRAT
-
-1. Install and enable [BRAT](https://github.com/TfTHacker/obsidian42-brat).
-2. **Settings → BRAT → Add Beta plugin** → `koooyooo/pyramid-structure-obsidian`.
 
 ## Development
 
