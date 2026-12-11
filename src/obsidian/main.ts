@@ -11,6 +11,7 @@ import {
   type PaneType,
 } from "obsidian";
 import { renderPyramid, type Diagnostic, type ModeName, type SkinName } from "../core";
+import { currentLang, uiText } from "./i18n";
 import { canvasMeasure, copySvgAsPng, readTheme } from "./env";
 import { PyramidSettingTab, sanitizeSettings, type PyramidSettings } from "./settings";
 
@@ -92,6 +93,7 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
       theme: readTheme(root),
       measure: canvasMeasure,
       showHiddenBadges: true,
+      lang: currentLang(),
       defaultSkin: this.plugin.settings.defaultSkin,
       defaultMode: this.plugin.settings.defaultMode,
       defaultCorner: this.plugin.settings.defaultCorner,
@@ -118,7 +120,7 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
 
     if (result.svg) {
       const toolbar = root.createDiv({ cls: "pyramid-toolbar" });
-      const copyBtn = toolbar.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "Copy as PNG" } });
+      const copyBtn = toolbar.createEl("button", { cls: "clickable-icon", attr: { "aria-label": uiText().copyAsPng } });
       setIcon(copyBtn, "image");
       copyBtn.addEventListener("click", () => void this.copyPng(source));
 
@@ -215,25 +217,26 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
       });
       if (!svg) throw new Error("nothing to export");
       await copySvgAsPng(svg, width, height);
-      new Notice("Pyramid: PNG をクリップボードにコピーしました");
+      new Notice(uiText().copied);
     } catch (e) {
       console.error(e);
-      new Notice(`Pyramid: コピーに失敗しました（${e instanceof Error ? e.message : String(e)}）`);
+      new Notice(uiText().copyFailed(e instanceof Error ? e.message : String(e)));
     }
   }
 }
 
 function renderDiagnostics(root: HTMLElement, diagnostics: Diagnostic[], stale: boolean): void {
   if (diagnostics.length === 0 && !stale) return;
+  const t = uiText();
   const box = root.createDiv({ cls: "pyramid-diagnostics" });
-  if (stale) box.createDiv({ cls: "pyramid-diag is-error", text: "YAML にエラーがあるため、直前に描画できた図を表示しています。" });
+  if (stale) box.createDiv({ cls: "pyramid-diag is-error", text: t.staleNotice });
   else if (diagnostics.some((d) => d.severity === "error") && !root.querySelector(".pyramid-svg-host")) {
-    box.createDiv({ cls: "pyramid-diag is-error", text: "図を描画できませんでした。" });
+    box.createDiv({ cls: "pyramid-diag is-error", text: t.renderFailed });
   }
   for (const d of diagnostics) {
     box.createDiv({
       cls: `pyramid-diag is-${d.severity}`,
-      text: `${d.line ? `${d.line}行目: ` : ""}${d.message}`,
+      text: `${d.line ? t.line(d.line) : ""}${d.message}`,
     });
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "pyramid-structure",
   "name": "Pyramid Structure",
-  "version": "0.1.0",
+  "version": "0.2.0-beta.1",
   "minAppVersion": "1.5.0",
   "description": "Render Minto-style pyramid structures (logic trees with issue/message nodes) from YAML code blocks.",
   "author": "koooyooo",

@@ -11,7 +11,8 @@ const NO_LINE_END = new Set([..."（「『【〔〈《“‘([{"]);
  */
 export function tokenize(text: string): string[] {
   const raw: string[] = [];
-  const re = /[A-Za-z0-9_\-+#@&$'’.\/%]+\s*|\s+|./gsu;
+  // A comma followed by a digit stays inside the word, so "4,900" is never broken after the comma.
+  const re = /(?:[A-Za-z0-9_\-+#@&$'’.\/%]|,(?=\d))+\s*|\s+|./gsu;
   for (const m of text.matchAll(re)) raw.push(m[0]);
 
   const tokens: string[] = [];

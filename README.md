@@ -1,6 +1,6 @@
 <img src="./logo.jpg">
 
-# Pyramid Structure (prototype)
+# Pyramid Structure
 
 English | [日本語](README_ja.md)
 
@@ -76,20 +76,25 @@ The corner shape can be changed with `corner:`, independently of the skin (e.g. 
 
 It has no effect on `minimal` (no borders) or on `sketch` / `pen` (hand-drawn lines).
 
-## What the prototype can do
+## Features
 
 - Renders `pyramid` code blocks (`issue` / `message` / `children` / `hidden`)
 - Automatic tree layout top-down (`down`, the default) or left-to-right (`right`): node sizes are aligned per depth, with line wrapping for Japanese text including simple kinsoku (line-break rules)
 - Diagrams wider than the note scroll horizontally (the overflowing edge fades out, and the view first scrolls to show the conclusion node)
-- While the YAML is half-written and invalid, the last diagram that rendered is shown faded, with the error line pointed out (for tab indentation or an under-indented `|` body, how to fix it is explained in Japanese)
+- While the YAML is half-written and invalid, the last diagram that rendered is shown faded, with the error line pointed out (for tab indentation or an under-indented `|` body, how to fix it is explained)
 - Obsidian internal links in `issue` / `message` (`[[Note]]` / `[[Note|Alias]]` / `[[Note#Heading]]`) are shown as links
   - Click to open (Ctrl/Cmd+click or middle-click opens a new tab); Ctrl/Cmd+hover shows a page preview (toggle it under Settings → Page preview → "Pyramid Structure")
   - Links to notes that do not exist are shown faded. In PNG exports they remain as underlined text in the accent color
   - No quotes are needed when a value starts with `[[` (you can write `message: [[Note]] says…`)
 - Skin (shape), mode (colors) and corner shape are chosen separately (with `skin:` / `mode:` / `corner:`, or the defaults in settings; see [Skins and modes](#skins-and-modes) for the list)
-- Turn the emphasis on the root (conclusion) on or off (with `highlightRoot:`, or "ルートを強調" (Emphasize the root) in settings). When off, the root is drawn with the same border as the other nodes
+- Turn the emphasis on the root (conclusion) on or off (with `highlightRoot:`, or "Emphasize the root" in settings). When off, the root is drawn with the same border as the other nodes
 - A setting to use a different skin and mode only when copying as PNG (e.g. work in dark mode but copy with light, exporting on a white background)
 - A button at the top right of the block copies the diagram to the clipboard as PNG (without the `+N hidden` badges)
+- The settings, notices and error messages are in English, or in Japanese when Obsidian is set to Japanese
+
+## Network use and privacy
+
+The plugin works entirely offline. It makes no network requests and sends no telemetry.
 
 ## Installation
 

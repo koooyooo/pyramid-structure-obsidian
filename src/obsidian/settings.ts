@@ -1,5 +1,6 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
 import { CORNER_NAMES, MODE_NAMES, SKIN_NAMES, type CornerName, type ModeName, type SkinName } from "../core";
+import { uiText } from "./i18n";
 import type PyramidPlugin from "./main";
 
 export interface PyramidSettings {
@@ -41,30 +42,6 @@ export function sanitizeSettings(data: unknown): PyramidSettings {
   };
 }
 
-const SKIN_LABELS: Record<SkinName, string> = {
-  note: "Note（角丸カード）",
-  slide: "Slide（紺の角型カード・スライド向け）",
-  minimal: "Minimal（枠線なし・薄い塗りと線）",
-  sketch: "Sketch（手書き風の線・検討中の下書き向け）",
-  pen: "Pen（フリーハンドのペン書き・濃いめの線）",
-  branch: "Branch（枝ごとに色分け）",
-  print: "Print（白黒・印刷向け）",
-};
-
-const MODE_LABELS: Record<ModeName, string> = {
-  auto: "Auto（Obsidian のテーマに追従）",
-  light: "Light（固定の明るい配色）",
-  dark: "Dark（固定の暗い配色）",
-};
-
-const CORNER_LABELS: Record<CornerName, string> = {
-  auto: "Auto（スキン本来の角）",
-  round: "Round（丸い角）",
-  square: "Square（角ばった角）",
-};
-
-const SAME_LABEL = "ブロックの表示と同じ";
-
 export class PyramidSettingTab extends PluginSettingTab {
   constructor(
     app: App,
@@ -77,63 +54,28 @@ export class PyramidSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     const s = this.plugin.settings;
+    const t = uiText();
 
-    this.dropdown(
-      "既定のスキン",
-      "`skin:` を書いていないブロックの形です。ブロックごとに `skin: note | slide | minimal | sketch | pen | branch | print` で上書きできます。",
-      SKIN_LABELS,
-      s.defaultSkin,
-      (v) => (s.defaultSkin = v),
-    );
-    this.dropdown(
-      "既定のモード",
-      "`mode:` を書いていないブロックの配色です。Auto は Obsidian の配色（アクセントカラーを含む）をそのまま使い、" +
-        "Light / Dark はどの環境でも同じ固定の配色になります。ブロックごとに `mode: auto | light | dark` で上書きできます。",
-      MODE_LABELS,
-      s.defaultMode,
-      (v) => (s.defaultMode = v),
-    );
-    this.dropdown(
-      "既定の角の形",
-      "`corner:` を書いていないブロックの角です。Auto はスキン本来の角（Note / Branch は丸、Slide / Print は角）です。" +
-        "Minimal・Sketch・Pen には効きません。ブロックごとに `corner: auto | round | square` で上書きできます。",
-      CORNER_LABELS,
-      s.defaultCorner,
-      (v) => (s.defaultCorner = v),
-    );
+    this.dropdown(t.defaultSkin, t.skins, s.defaultSkin, (v) => (s.defaultSkin = v));
+    this.dropdown(t.defaultMode, t.modes, s.defaultMode, (v) => (s.defaultMode = v));
+    this.dropdown(t.defaultCorner, t.corners, s.defaultCorner, (v) => (s.defaultCorner = v));
     new Setting(containerEl)
-      .setName("ルートを強調")
-      .setDesc(
-        "結論（ルート）のノードをアクセント色の太い枠で描きます。オフにするとほかのノードと同じ枠になります。" +
-          "ブロックごとに `highlightRoot: true | false` で上書きできます。",
-      )
-      .addToggle((t) =>
-        t.setValue(s.highlightRoot).onChange(async (v) => {
+      .setName(t.highlightRoot[0])
+      .setDesc(t.highlightRoot[1])
+      .addToggle((toggle) =>
+        toggle.setValue(s.highlightRoot).onChange(async (v) => {
           s.highlightRoot = v;
           await this.plugin.saveSettings();
         }),
       );
 
-    new Setting(containerEl).setName("PNG コピー").setHeading();
-    this.dropdown(
-      "PNG コピー時のスキン",
-      "ノートでの表示とは別のスキンで書き出せます。",
-      { same: SAME_LABEL, ...SKIN_LABELS },
-      s.exportSkin,
-      (v) => (s.exportSkin = v),
-    );
-    this.dropdown(
-      "PNG コピー時のモード",
-      "ダークモードで作業していても白背景で貼り付けたいときは Light を選んでください。",
-      { same: SAME_LABEL, ...MODE_LABELS },
-      s.exportMode,
-      (v) => (s.exportMode = v),
-    );
+    new Setting(containerEl).setName(t.pngHeading).setHeading();
+    this.dropdown(t.exportSkin, { same: t.sameAsBlock, ...t.skins }, s.exportSkin, (v) => (s.exportSkin = v));
+    this.dropdown(t.exportMode, { same: t.sameAsBlock, ...t.modes }, s.exportMode, (v) => (s.exportMode = v));
   }
 
   private dropdown<T extends string>(
-    name: string,
-    desc: string,
+    [name, desc]: [string, string],
     labels: Record<T, string>,
     value: T,
     set: (v: T) => void,

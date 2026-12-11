@@ -11,6 +11,7 @@ import {
   type PyramidNode,
   type SkinName,
 } from "./types";
+import { parseMessages, type Lang, type ParseMessages } from "./i18n";
 
 const NODE_KEYS = new Set(["issue", "message", "children", "hidden"]);
 const TOP_KEYS = new Set(["direction", "skin", "mode", "corner", "highlightRoot", "root"]);
@@ -19,7 +20,8 @@ const TOP_KEYS = new Set(["direction", "skin", "mode", "corner", "highlightRoot"
  * Parses the contents of a ```pyramid code block.
  * Never throws: problems are reported as diagnostics, and a tree is returned whenever one can be built.
  */
-export function parsePyramid(source: string): ParseResult {
+export function parsePyramid(source: string, lang: Lang = "en"): ParseResult {
+  const t = parseMessages(lang);
   const diagnostics: Diagnostic[] = [];
   const lineCounter = new LineCounter();
   const yamlDoc = parseDocument(quoteLeadingWikiLinks(source), { lineCounter, prettyErrors: false });
@@ -30,20 +32,20 @@ export function parsePyramid(source: string): ParseResult {
   if (yamlDoc.errors.length > 0) {
     const raw: Diagnostic[] = yamlDoc.errors.map((err) => ({
       severity: "error",
-      message: `YAML の構文エラー: ${firstLine(err.message)}`,
+      message: t.yamlSyntax(firstLine(err.message)),
       line: lineCounter.linePos(err.pos[0]).line,
     }));
-    diagnostics.push(...explainYamlErrors(source, raw));
+    diagnostics.push(...explainYamlErrors(source, raw, t));
     return { diagnostics };
   }
 
   const top = yamlDoc.contents;
   if (top === null) {
-    diagnostics.push({ severity: "error", message: "内容が空です。`root:` を書いてください。" });
+    diagnostics.push({ severity: "error", message: t.empty });
     return { diagnostics };
   }
   if (!isMap(top)) {
-    diagnostics.push({ severity: "error", message: "トップレベルは `direction:` と `root:` を持つマップにしてください。", line: lineOf(top) });
+    diagnostics.push({ severity: "error", message: t.topNotMap, line: lineOf(top) });
     return { diagnostics };
   }
 
@@ -58,14 +60,14 @@ export function parsePyramid(source: string): ParseResult {
     const key = isScalar(pair.key) ? String(pair.key.value) : "";
     const value = pair.value as YamlNode | null;
     if (!TOP_KEYS.has(key)) {
-      diagnostics.push({ severity: "warning", message: `不明なキー \`${key}\` は無視されます。`, line: lineOf(pair.key as YamlNode) });
+      diagnostics.push({ severity: "warning", message: t.unknownKey(key), line: lineOf(pair.key as YamlNode) });
       continue;
     }
     if (key === "direction") {
       const v = isScalar(value) ? String(value.value) : "";
       if (v === "right" || v === "down") direction = v;
       else {
-        diagnostics.push({ severity: "warning", message: `direction は right / down のいずれかです（\`${v}\` は無視）。`, line: lineOf(value) });
+        diagnostics.push({ severity: "warning", message: t.badDirection(v), line: lineOf(value) });
       }
     } else if (key === "highlightRoot") {
       if (value === null || (isScalar(value) && value.value === null)) continue; // still being typed
@@ -74,19 +76,18 @@ export function parsePyramid(source: string): ParseResult {
         const v = isScalar(value) ? String(value.value) : "";
         diagnostics.push({
           severity: "warning",
-          message: `highlightRoot は true / false のいずれかです（\`${v}\` は無視して既定の設定で描画）。`,
+          message: t.badHighlightRoot(v),
           line: lineOf(value),
         });
       }
     } else if (key === "skin" || key === "mode" || key === "corner") {
       if (value === null || (isScalar(value) && value.value === null)) continue; // still being typed
       const v = isScalar(value) ? String(value.value) : "";
-      const [allowed, label]: [readonly string[], string] =
-        key === "skin" ? [SKIN_NAMES, "スキン"] : key === "mode" ? [MODE_NAMES, "モード"] : [CORNER_NAMES, "角の形"];
+      const allowed: readonly string[] = key === "skin" ? SKIN_NAMES : key === "mode" ? MODE_NAMES : CORNER_NAMES;
       if (!allowed.includes(v)) {
         diagnostics.push({
           severity: "warning",
-          message: `${key} は ${allowed.join(" / ")} のいずれかです（\`${v}\` は無視して既定の${label}で描画）。`,
+          message: t.badChoice(key, allowed, v),
           line: lineOf(value),
         });
       } else if (key === "skin") skin = v as SkinName;
@@ -98,15 +99,15 @@ export function parsePyramid(source: string): ParseResult {
   }
 
   if (!rootYaml) {
-    diagnostics.push({ severity: "error", message: "`root:` がありません。" });
+    diagnostics.push({ severity: "error", message: t.noRoot });
     return { diagnostics };
   }
 
-  const root = convertNode(rootYaml, "root", diagnostics, lineOf);
+  const root = convertNode(rootYaml, "root", diagnostics, lineOf, t);
   if (!root) return { diagnostics };
 
   if (root.hidden) {
-    diagnostics.push({ severity: "warning", message: "`root` に `hidden: true` は指定できません（無視して描画します）。", line: root.line });
+    diagnostics.push({ severity: "warning", message: t.hiddenRoot, line: root.line });
     root.hidden = false;
   }
 
@@ -118,12 +119,13 @@ function convertNode(
   path: string,
   diagnostics: Diagnostic[],
   lineOf: (n: YamlNode | null | undefined) => number | undefined,
+  t: ParseMessages,
 ): PyramidNode | undefined {
   const line = lineOf(y);
   if (!isMap(y)) {
     diagnostics.push({
       severity: "error",
-      message: `${path}: ノードは \`issue\` / \`message\` などを持つマップで書いてください。`,
+      message: t.nodeNotMap(path),
       line,
     });
     return undefined;
@@ -135,7 +137,7 @@ function convertNode(
     const key = isScalar(pair.key) ? String(pair.key.value) : "";
     const value = pair.value as YamlNode | null;
     if (!NODE_KEYS.has(key)) {
-      diagnostics.push({ severity: "warning", message: `${path}: 不明なキー \`${key}\` は無視されます。`, line: lineOf(pair.key as YamlNode) });
+      diagnostics.push({ severity: "warning", message: t.nodeUnknownKey(path, key), line: lineOf(pair.key as YamlNode) });
       continue;
     }
     switch (key) {
@@ -143,7 +145,7 @@ function convertNode(
       case "message": {
         if (value === null || (isScalar(value) && value.value === null)) break; // `message:` written but empty yet
         if (!isScalar(value)) {
-          diagnostics.push({ severity: "warning", message: `${path}.${key}: 文字列で書いてください。`, line: lineOf(value) });
+          diagnostics.push({ severity: "warning", message: t.notString(`${path}.${key}`), line: lineOf(value) });
           break;
         }
         // Keep leading indentation inside the text (e.g. a full-width space); drop only blank lines before it.
@@ -153,17 +155,17 @@ function convertNode(
       }
       case "hidden": {
         if (isScalar(value) && typeof value.value === "boolean") node.hidden = value.value;
-        else diagnostics.push({ severity: "warning", message: `${path}.hidden: true / false で書いてください。`, line: lineOf(value) });
+        else diagnostics.push({ severity: "warning", message: t.hiddenNotBoolean(path), line: lineOf(value) });
         break;
       }
       case "children": {
         if (value === null || (isScalar(value) && value.value === null)) break; // `children:` being typed
         if (!isSeq(value)) {
-          diagnostics.push({ severity: "error", message: `${path}.children: \`- \` で始まるリストで書いてください。`, line: lineOf(value) });
+          diagnostics.push({ severity: "error", message: t.childrenNotList(path), line: lineOf(value) });
           break;
         }
         value.items.forEach((item, i) => {
-          const child = convertNode(item as YamlNode | null, `${path}.children[${i}]`, diagnostics, lineOf);
+          const child = convertNode(item as YamlNode | null, `${path}.children[${i}]`, diagnostics, lineOf, t);
           if (child) node.children.push(child);
         });
         break;
@@ -172,7 +174,7 @@ function convertNode(
   }
 
   if (!node.issue && !node.message) {
-    diagnostics.push({ severity: "warning", message: `${path}: \`issue\` も \`message\` もありません。`, line });
+    diagnostics.push({ severity: "warning", message: t.emptyNode(path), line });
   }
   return node;
 }
@@ -192,7 +194,7 @@ export function quoteLeadingWikiLinks(source: string): string {
  * Replaces the parser's English messages with concrete hints for the indentation mistakes that are easy to
  * make in an Obsidian code block. Raw errors on lines that got a hint are dropped; the rest are kept.
  */
-export function explainYamlErrors(source: string, raw: Diagnostic[]): Diagnostic[] {
+export function explainYamlErrors(source: string, raw: Diagnostic[], t: ParseMessages = parseMessages()): Diagnostic[] {
   const lines = source.split(/\r?\n/);
   const errorLines = new Set(raw.map((d) => d.line));
   const hints: Diagnostic[] = [];
@@ -201,14 +203,7 @@ export function explainYamlErrors(source: string, raw: Diagnostic[]): Diagnostic
   // 1. Tabs in indentation (Obsidian's default "Indent using tabs" inserts them on Tab).
   const tabLines = lines.flatMap((l, i) => (/^[ \t]*\t/.test(l) && l.trim() !== "" ? [i + 1] : []));
   if (tabLines.length > 0) {
-    const more = tabLines.length > 1 ? `（ほか ${tabLines.length - 1} 行）` : "";
-    hints.push({
-      severity: "error",
-      line: tabLines[0],
-      message:
-        `インデントにタブ文字が使われています${more}。YAML ではスペースで字下げしてください` +
-        `（Obsidian の設定 → エディタ →「タブでインデント」をオフにすると、Tab キーでスペースが入ります）。`,
-    });
+    hints.push({ severity: "error", line: tabLines[0], message: t.tabs(tabLines.length - 1) });
     tabLines.forEach((l) => covered.add(l));
   }
 
@@ -226,9 +221,7 @@ export function explainYamlErrors(source: string, raw: Diagnostic[]): Diagnostic
     hints.push({
       severity: "error",
       line: j + 1,
-      message:
-        `\`${m[3]}: ${m[4]}\` の本文は、キー \`${m[3]}\` より深く字下げしてください` +
-        `（行頭にスペース ${keyCol + 2} 個。いまは ${indent} 個）。`,
+      message: t.blockIndent(m[3], m[4], keyCol + 2, indent),
     });
     covered.add(j + 1);
   });

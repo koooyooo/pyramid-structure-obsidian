@@ -1,10 +1,12 @@
 import { layoutPyramid } from "./layout";
 import { parsePyramid } from "./parse";
+import type { Lang } from "./i18n";
 import { renderSvg } from "./render";
 import { applyCorner, PALETTES, resolveSkin } from "./skin";
 import type { CornerName, Diagnostic, MeasureText, ModeName, SkinName, Theme } from "./types";
 
 export * from "./types";
+export { parseMessages, toLang, type Lang, type ParseMessages } from "./i18n";
 export { parsePyramid, quoteLeadingWikiLinks } from "./parse";
 export { layoutPyramid, METRICS } from "./layout";
 export { renderSvg, type RenderSvgOptions } from "./render";
@@ -31,6 +33,8 @@ export const LIGHT_THEME: Theme = {
 };
 
 export interface RenderOptions {
+  /** Language of diagnostics. Default: en. */
+  lang?: Lang;
   /** Colors of the environment (the Obsidian theme), used by mode: auto. */
   theme: Theme;
   /** Skin used when the block does not name one. Default: note. */
@@ -64,7 +68,7 @@ export interface RenderResult {
 
 /** One-shot: YAML source → SVG string + diagnostics. */
 export function renderPyramid(source: string, opts: RenderOptions): RenderResult {
-  const { doc, diagnostics } = parsePyramid(source);
+  const { doc, diagnostics } = parsePyramid(source, opts.lang);
   const skin = opts.skin ?? doc?.skin ?? opts.defaultSkin ?? "note";
   const mode = opts.mode ?? doc?.mode ?? opts.defaultMode ?? "auto";
   if (!doc) return { width: 0, height: 0, rootCenterX: 0, skin, mode, diagnostics };

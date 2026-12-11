@@ -14,6 +14,7 @@ import {
   lineSpans,
   quoteLeadingWikiLinks,
   wrapText,
+  toLang,
   type Theme,
 } from "../src/core";
 
@@ -80,7 +81,7 @@ describe("YAML error hints", () => {
   const T = "\t";
 
   it("explains tab indentation instead of raw parser errors", () => {
-    const { doc, diagnostics } = parsePyramid(`root:\n  message: |\n${T}一行目\n${T}二行目\n`);
+    const { doc, diagnostics } = parsePyramid(`root:\n  message: |\n${T}一行目\n${T}二行目\n`, "ja");
     expect(doc).toBeUndefined();
     expect(diagnostics).toHaveLength(1);
     expect(diagnostics[0]).toMatchObject({ severity: "error", line: 3 });
@@ -89,7 +90,7 @@ describe("YAML error hints", () => {
   });
 
   it("explains a block scalar indented no deeper than its key, in a child list", () => {
-    const { diagnostics } = parsePyramid("root:\n  message: a\n  children:\n    - message: |\n      一行目\n      二行目\n");
+    const { diagnostics } = parsePyramid("root:\n  message: a\n  children:\n    - message: |\n      一行目\n      二行目\n", "ja");
     expect(diagnostics).toHaveLength(1);
     expect(diagnostics[0]).toMatchObject({ severity: "error", line: 5 });
     expect(diagnostics[0].message).toContain("スペース 8 個");
@@ -103,9 +104,11 @@ describe("YAML error hints", () => {
   });
 
   it("keeps other syntax errors as they are", () => {
-    const { diagnostics } = parsePyramid("root:\n  message: a\n   - broken: [");
+    const { diagnostics } = parsePyramid("root:\n  message: a\n   - broken: [", "ja");
     expect(diagnostics.length).toBeGreaterThan(0);
     expect(diagnostics.every((d) => d.message.startsWith("YAML の構文エラー"))).toBe(true);
+    const en = parsePyramid("root:\n  message: a\n   - broken: [");
+    expect(en.diagnostics.every((d) => d.message.startsWith("YAML syntax error"))).toBe(true);
   });
 });
 
@@ -373,7 +376,7 @@ describe("corner", () => {
 
   it("parses corner and warns on unknown values", () => {
     expect(parsePyramid("corner: square\nroot:\n  message: a\n").doc?.corner).toBe("square");
-    const bad = parsePyramid("corner: soft\nroot:\n  message: a\n");
+    const bad = parsePyramid("corner: soft\nroot:\n  message: a\n", "ja");
     expect(bad.doc?.corner).toBeUndefined();
     expect(bad.diagnostics[0]).toMatchObject({ severity: "warning", line: 1 });
     expect(bad.diagnostics[0].message).toContain("角の形");
@@ -517,5 +520,45 @@ describe("direction default", () => {
     const { doc, diagnostics } = parsePyramid("root:\n  message: A\n");
     expect(diagnostics).toEqual([]);
     expect(doc?.direction).toBe("down");
+  });
+});
+
+describe("diagnostics language", () => {
+  it("is English by default and Japanese with lang: ja", () => {
+    const src = "root:\n  message: a\n  colour: red\n";
+    expect(parsePyramid(src).diagnostics[0].message).toBe("root: unknown key `colour` is ignored.");
+    expect(parsePyramid(src, "ja").diagnostics[0].message).toBe("root: 不明なキー `colour` は無視されます。");
+  });
+
+  it("explains tabs and block indentation in English", () => {
+    const tabs = parsePyramid("root:\n  message: |\n\tone\n\ttwo\n").diagnostics[0].message;
+    expect(tabs).toContain("Tabs are used for indentation (and on 1 more line)");
+    const indent = parsePyramid("root:\n  message: a\n  children:\n    - message: |\n      one\n      two\n").diagnostics[0].message;
+    expect(indent).toContain("8 spaces at the start of the line; now 6");
+  });
+
+  it("toLang maps locales to en / ja", () => {
+    expect(toLang("ja")).toBe("ja");
+    expect(toLang("ja-JP")).toBe("ja");
+    expect(toLang("en-gb")).toBe("en");
+    expect(toLang(undefined)).toBe("en");
+  });
+
+  it("renderPyramid passes lang to the parser", () => {
+    const { diagnostics } = renderPyramid("root:\n  message: a\n  colour: red\n", {
+      theme: LIGHT_THEME,
+      measure: approxMeasure,
+      showHiddenBadges: true,
+      lang: "ja",
+    });
+    expect(diagnostics[0].message).toContain("不明なキー");
+  });
+});
+
+describe("numbers with thousands separators", () => {
+  it("keeps 4,900 as one token", () => {
+    expect(tokenize("月額 4,900 円")).toContain("4,900 ");
+    expect(tokenize("1,100社")).toContain("1,100");
+    expect(tokenize("a, b")).toEqual(["a, ", "b"]);
   });
 });

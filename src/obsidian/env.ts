@@ -39,8 +39,17 @@ export function readTheme(el: HTMLElement): Theme {
   return theme;
 }
 
-/** Rasterizes an SVG string and puts it on the clipboard as PNG. */
+/**
+ * Rasterizes an SVG string and puts it on the clipboard as PNG.
+ * The clipboard write starts synchronously with a promise of the PNG: Safari / iOS only allow clipboard
+ * writes that begin inside the user's tap, not after an await.
+ */
 export async function copySvgAsPng(svg: string, width: number, height: number, scale = 2): Promise<void> {
+  const png = rasterize(svg, width, height, scale);
+  await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+}
+
+async function rasterize(svg: string, width: number, height: number, scale: number): Promise<Blob> {
   const img = new Image();
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await img.decode();
@@ -55,5 +64,5 @@ export async function copySvgAsPng(svg: string, width: number, height: number, s
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("PNG encoding failed");
-  await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+  return blob;
 }
