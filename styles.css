@@ -1,0 +1,85 @@
+/* Obsidian's code block wrapper can grow to its content's width; keep it within the note
+   so the diagram scrolls instead of being clipped (Live Preview paints widgets with contain: paint). */
+.block-language-pyramid {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pyramid-block {
+  position: relative;
+  margin: 0.5em 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pyramid-toolbar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 120ms ease-in-out;
+}
+
+.pyramid-block:hover .pyramid-toolbar {
+  opacity: 1;
+}
+
+.pyramid-svg-host {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Don't hand horizontal swipes over to the page / history navigation at the ends. */
+  overscroll-behavior-x: contain;
+  --pyramid-fade: 24px;
+}
+
+.pyramid-svg-host.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--pyramid-fade)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--pyramid-fade)), transparent);
+}
+
+.pyramid-svg-host.can-scroll-left {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--pyramid-fade)), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - var(--pyramid-fade)), transparent);
+}
+
+.pyramid-svg-host.can-scroll-left.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--pyramid-fade), #000 calc(100% - var(--pyramid-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--pyramid-fade), #000 calc(100% - var(--pyramid-fade)), transparent);
+}
+
+.pyramid-svg-host svg {
+  display: block;
+  max-width: none;
+}
+
+.pyramid-svg-host .pyramid-link {
+  cursor: var(--cursor-link, pointer);
+}
+
+.pyramid-svg-host .pyramid-link:hover {
+  opacity: 0.75;
+}
+
+.pyramid-svg-host .pyramid-link.is-unresolved {
+  opacity: 0.6;
+}
+
+.pyramid-svg-host.is-stale {
+  opacity: 0.45;
+}
+
+.pyramid-diagnostics {
+  margin-top: 4px;
+  font-size: var(--font-ui-smaller);
+  font-family: var(--font-monospace);
+}
+
+.pyramid-diag.is-error {
+  color: var(--text-error);
+}
+
+.pyramid-diag.is-warning {
+  color: var(--text-warning);
+}

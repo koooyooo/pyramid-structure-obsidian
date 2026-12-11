@@ -1,0 +1,25 @@
+{
+  "name": "pyramid-structure-obsidian",
+  "version": "0.1.0",
+  "description": "Render Minto-style pyramid structures (logic trees) from YAML code blocks in Obsidian.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "sample": "tsx scripts/render-sample.ts"
+  },
+  "license": "PolyForm-Shield-1.0.0",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
