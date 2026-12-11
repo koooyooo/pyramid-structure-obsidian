@@ -4,7 +4,7 @@ let measureCtx: CanvasRenderingContext2D | null = null;
 
 /** Measures text with the same fonts Obsidian uses for display. */
 export const canvasMeasure: MeasureText = (text, font) => {
-  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx ??= createEl("canvas").getContext("2d");
   if (!measureCtx) return text.length * 14;
   measureCtx.font = font;
   return measureCtx.measureText(text).width;
@@ -56,7 +56,7 @@ async function rasterize(svg: string, width: number, height: number, scale: numb
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await img.decode();
 
-  const canvas = document.createElement("canvas");
+  const canvas = createEl("canvas");
   canvas.width = Math.ceil(width * scale);
   canvas.height = Math.ceil(height * scale);
   const ctx = canvas.getContext("2d");

@@ -60,7 +60,7 @@ export function parsePyramid(source: string, lang: Lang = "en"): ParseResult {
     const key = isScalar(pair.key) ? String(pair.key.value) : "";
     const value = pair.value as YamlNode | null;
     if (!TOP_KEYS.has(key)) {
-      diagnostics.push({ severity: "warning", message: t.unknownKey(key), line: lineOf(pair.key as YamlNode) });
+      diagnostics.push({ severity: "warning", message: t.unknownKey(key), line: lineOf(pair.key) });
       continue;
     }
     if (key === "direction") {

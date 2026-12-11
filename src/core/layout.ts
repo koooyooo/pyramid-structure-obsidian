@@ -58,10 +58,10 @@ export const METRICS = {
   maxTextWidth: 220,
   /** Narrower text in direction: down, where siblings share horizontal space. */
   maxTextWidthDown: 160,
-  issueFont: { size: 12, weight: 400, lineHeight: 17 } as FontSpec,
-  messageFont: { size: 14, weight: 700, lineHeight: 20 } as FontSpec,
-  leafFont: { size: 13, weight: 400, lineHeight: 18 } as FontSpec,
-  badgeFont: { size: 11, weight: 400, lineHeight: 16 } as FontSpec,
+  issueFont: { size: 12, weight: 400, lineHeight: 17 },
+  messageFont: { size: 14, weight: 700, lineHeight: 20 },
+  leafFont: { size: 13, weight: 400, lineHeight: 18 },
+  badgeFont: { size: 11, weight: 400, lineHeight: 16 },
   /** Width reserved for the "Q" label in the issue band. */
   issueLabelW: 16,
 };

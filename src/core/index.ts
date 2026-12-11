@@ -97,6 +97,10 @@ export function renderPyramid(source: string, opts: RenderOptions): RenderResult
 export const approxMeasure: MeasureText = (text, font) => {
   const size = Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 14);
   let w = 0;
-  for (const ch of text) w += /[\u0000-ÿ｡-ﾟ]/.test(ch) ? 0.6 : 1;
+  for (const ch of text) {
+    // Latin-1 and half-width katakana are narrow; everything else counts as full width.
+    const c = ch.codePointAt(0) ?? 0;
+    w += c <= 0xff || (c >= 0xff61 && c <= 0xff9f) ? 0.6 : 1;
+  }
   return w * size;
 };

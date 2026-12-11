@@ -44,7 +44,7 @@
 }
 
 /* Our toolbar replaces Obsidian's own "Edit this block" button, which would sit underneath it. */
-.cm-embed-block:has(.block-language-pyramid) > .edit-block-button {
+.cm-embed-block.pyramid-embed > .edit-block-button {
   display: none;
 }
 

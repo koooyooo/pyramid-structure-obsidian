@@ -12,7 +12,7 @@ const NO_LINE_END = new Set([..."（「『【〔〈《“‘([{"]);
 export function tokenize(text: string): string[] {
   const raw: string[] = [];
   // A comma followed by a digit stays inside the word, so "4,900" is never broken after the comma.
-  const re = /(?:[A-Za-z0-9_\-+#@&$'’.\/%]|,(?=\d))+\s*|\s+|./gsu;
+  const re = /(?:[A-Za-z0-9_\-+#@&$'’./%]|,(?=\d))+\s*|\s+|./gsu;
   for (const m of text.matchAll(re)) raw.push(m[0]);
 
   const tokens: string[] = [];
@@ -67,7 +67,7 @@ export function wrapText(text: string, maxWidth: number, font: string, measure: 
   return lines;
 }
 
-const CJK = /[　-鿿豈-﫿＀-￯]/u;
+const CJK = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]/u;
 
 /** Avoids a single CJK character alone on the last line by pulling one character down. */
 function avoidWidow(lines: string[], start: number): void {

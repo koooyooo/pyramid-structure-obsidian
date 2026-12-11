@@ -19,7 +19,7 @@ export interface Span {
 }
 
 /** [[target]], [[target|label]], ![[embed]] (shown as a plain link). */
-const WIKILINK = /!?\[\[([^\[\]|\n]+?)(?:\|([^\[\]\n]*))?\]\]/g;
+const WIKILINK = /!?\[\[([^[\]|\n]+?)(?:\|([^[\]\n]*))?\]\]/g;
 
 /**
  * Replaces Obsidian wikilinks with the text Obsidian shows for them:

@@ -213,6 +213,9 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
     let positioned = false;
     const update = () => {
       if (host.clientWidth === 0) return;
+      // Attached now: mark Live Preview's widget so styles.css can hide Obsidian's own edit button,
+      // which our toolbar covers and replaces.
+      host.closest(".cm-embed-block")?.addClass("pyramid-embed");
       if (!positioned) {
         host.scrollLeft = prevScroll ?? Math.max(0, rootCenterX - host.clientWidth / 2);
         positioned = true;
