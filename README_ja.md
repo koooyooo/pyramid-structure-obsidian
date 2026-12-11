@@ -16,6 +16,17 @@ Obsidian の ```` ```pyramid ```` コードブロックに YAML を書くと、�
 
 ## 記法
 
+言語名を `pyramid` にしたコードブロックを書きます。**バッククオート**（`` ` ``、JIS キーボードでは Shift + @）を 3 つ並べて `pyramid` と続けて始め、バッククオート 3 つで閉じます。
+
+````markdown
+```pyramid
+root:
+  message: こんにちは、ピラミッド
+```
+````
+
+囲みはシングルクオート（`'''`）ではなくバッククオートです。言語名も `pyramid` にしてください（```` ```yaml ```` のブロックは描画されません）。ブロックの中身は YAML で、次のように書きます。
+
 ```yaml
 direction: right            # 省略可。向き：down（上→下のピラミッド、既定） / right（左→右のロジックツリー）
 skin: note                  # 省略可。形：note / slide / minimal / sketch / pen / branch / print（省略時は設定の既定スキン）

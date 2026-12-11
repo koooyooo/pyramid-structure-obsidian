@@ -16,6 +16,17 @@ The diagram above is drawn from [examples/showcase.yaml](examples/showcase.yaml)
 
 ## Syntax
 
+Write a code block whose language is `pyramid`: open it with three **backticks** (`` ` ``) followed by `pyramid`, and close it with three backticks.
+
+````markdown
+```pyramid
+root:
+  message: Hello, pyramid
+```
+````
+
+The fences must be backticks, not single quotes (`'''`), and the language must be `pyramid` (a ```` ```yaml ```` block is not drawn). Everything inside the block is YAML:
+
 ```yaml
 direction: right            # Optional. Layout: down (top-down pyramid, default) / right (left-to-right logic tree)
 skin: note                  # Optional. Shape: note / slide / minimal / sketch / pen / branch / print (defaults to the skin in settings)
