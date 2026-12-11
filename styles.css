@@ -21,8 +21,29 @@
   transition: opacity 120ms ease-in-out;
 }
 
-.pyramid-block:hover .pyramid-toolbar {
+.pyramid-block:hover .pyramid-toolbar,
+.pyramid-toolbar:focus-within,
+.is-mobile .pyramid-toolbar {
   opacity: 1;
+}
+
+.pyramid-toolbar {
+  display: flex;
+  gap: 2px;
+}
+
+/* The edit button only makes sense in Live Preview (not in Reading view or exports). */
+.pyramid-toolbar .pyramid-edit {
+  display: none;
+}
+
+.markdown-source-view .pyramid-toolbar .pyramid-edit {
+  display: flex;
+}
+
+/* Our toolbar replaces Obsidian's own "Edit this block" button, which would sit underneath it. */
+.cm-embed-block:has(.block-language-pyramid) > .edit-block-button {
+  display: none;
 }
 
 .pyramid-svg-host {

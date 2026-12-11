@@ -1,6 +1,6 @@
 {
   "name": "pyramid-structure-obsidian",
-  "version": "0.2.0-beta.1",
+  "version": "0.2.0-beta.2",
   "description": "Render Minto-style pyramid structures (logic trees) from YAML code blocks in Obsidian.",
   "private": true,
   "type": "module",

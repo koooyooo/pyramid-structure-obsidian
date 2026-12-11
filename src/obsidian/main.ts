@@ -2,6 +2,7 @@ import {
   getLinkpath,
   Keymap,
   MarkdownRenderChild,
+  MarkdownView,
   Notice,
   Plugin,
   setIcon,
@@ -30,7 +31,7 @@ export default class PyramidPlugin extends Plugin {
     this.addSettingTab(new PyramidSettingTab(this.app, this));
     this.registerHoverLinkSource(HOVER_SOURCE, { display: "Pyramid Structure", defaultMod: true });
     this.registerMarkdownCodeBlockProcessor("pyramid", (source, el, ctx) => {
-      ctx.addChild(new PyramidBlock(el, source, this, blockKey(el, ctx), ctx.sourcePath));
+      ctx.addChild(new PyramidBlock(el, source, this, blockKey(el, ctx), ctx));
     });
   }
 
@@ -63,9 +64,13 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
     private readonly source: string,
     private readonly plugin: PyramidPlugin,
     private readonly key: string | undefined,
-    private readonly sourcePath: string,
+    private readonly ctx: MarkdownPostProcessorContext,
   ) {
     super(containerEl);
+  }
+
+  private get sourcePath(): string {
+    return this.ctx.sourcePath;
   }
 
   onload(): void {
@@ -120,6 +125,15 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
 
     if (result.svg) {
       const toolbar = root.createDiv({ cls: "pyramid-toolbar" });
+      // Live Preview only: there is no hover on touch screens, and a tap on the diagram does not
+      // open the source, so offer a button that puts the cursor into the block's YAML.
+      const editBtn = toolbar.createEl("button", { cls: "clickable-icon pyramid-edit", attr: { "aria-label": uiText().editSource } });
+      setIcon(editBtn, "code");
+      editBtn.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        evt.stopPropagation();
+        this.editSource();
+      });
       const copyBtn = toolbar.createEl("button", { cls: "clickable-icon", attr: { "aria-label": uiText().copyAsPng } });
       setIcon(copyBtn, "image");
       copyBtn.addEventListener("click", () => void this.copyPng(source));
@@ -199,6 +213,20 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
     this.resizeObserver = new ResizeObserver(update);
     this.resizeObserver.observe(host);
     update();
+  }
+
+  /** Moves the editor cursor to the first line inside this code block, which shows its YAML in Live Preview. */
+  private editSource(): void {
+    const info = this.ctx.getSectionInfo(this.containerEl);
+    if (!info) return;
+    let view: MarkdownView | undefined;
+    this.plugin.app.workspace.iterateAllLeaves((leaf) => {
+      if (!view && leaf.view instanceof MarkdownView && leaf.view.containerEl.contains(this.containerEl)) view = leaf.view;
+    });
+    if (!view || view.getMode() !== "source") return;
+    const line = Math.min(info.lineStart + 1, info.lineEnd);
+    view.editor.setCursor({ line, ch: 0 });
+    view.editor.focus();
   }
 
   private async copyPng(source: string): Promise<void> {

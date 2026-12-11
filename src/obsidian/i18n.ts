@@ -19,6 +19,7 @@ export interface UiText {
   exportSkin: [name: string, desc: string];
   exportMode: [name: string, desc: string];
   copyAsPng: string;
+  editSource: string;
   copied: string;
   copyFailed(reason: string): string;
   staleNotice: string;
@@ -70,6 +71,7 @@ const EN: UiText = {
   exportSkin: ["Skin for PNG copies", "Export with a different skin from the one shown in the note."],
   exportMode: ["Mode for PNG copies", "Choose Light to paste on a white background even while working in dark mode."],
   copyAsPng: "Copy as PNG",
+  editSource: "Edit the YAML",
   copied: "Pyramid: copied the PNG to the clipboard",
   copyFailed: (reason) => `Pyramid: copy failed (${reason})`,
   staleNotice: "The YAML has errors, so the last diagram that rendered is shown.",
@@ -121,6 +123,7 @@ const JA: UiText = {
   exportSkin: ["PNG コピー時のスキン", "ノートでの表示とは別のスキンで書き出せます。"],
   exportMode: ["PNG コピー時のモード", "ダークモードで作業していても白背景で貼り付けたいときは Light を選んでください。"],
   copyAsPng: "PNG としてコピー",
+  editSource: "YAML を編集",
   copied: "Pyramid: PNG をクリップボードにコピーしました",
   copyFailed: (reason) => `Pyramid: コピーに失敗しました（${reason}）`,
   staleNotice: "YAML にエラーがあるため、直前に描画できた図を表示しています。",
