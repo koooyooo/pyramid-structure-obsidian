@@ -15,11 +15,13 @@ export const canvasMeasure: MeasureText = (text, font) => {
  * inside the note and after being pasted elsewhere.
  */
 export function readTheme(el: HTMLElement): Theme {
-  const probe = el.createSpan();
-  probe.style.display = "none";
+  // The block is often rendered before it is attached to the DOM, where getComputedStyle returns "".
+  // Attach the probe to the document body in that case so light/dark and accent colors still resolve.
+  const host = el.isConnected ? el : el.ownerDocument.body;
+  const probe = host.createSpan({ cls: "pyramid-theme-probe" });
   const resolve = (cssVar: string, fallback: string): string => {
-    probe.style.color = fallback;
-    probe.style.color = `var(${cssVar}, ${fallback})`;
+    probe.setCssProps({ color: fallback });
+    probe.setCssProps({ color: `var(${cssVar}, ${fallback})` });
     return getComputedStyle(probe).color || fallback;
   };
   const theme: Theme = {
@@ -33,7 +35,7 @@ export function readTheme(el: HTMLElement): Theme {
     mutedText: resolve("--text-faint", "#8a9099"),
     accent: resolve("--interactive-accent", "#7c5cff"),
     edge: resolve("--text-faint", "#9aa0a8"),
-    fontFamily: getComputedStyle(el).fontFamily || "sans-serif",
+    fontFamily: getComputedStyle(el.isConnected ? el : probe).fontFamily || "sans-serif",
   };
   probe.remove();
   return theme;

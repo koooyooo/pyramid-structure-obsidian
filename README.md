@@ -1,4 +1,4 @@
-<img src="./logo.jpg">
+<img src="./logo.jpg" alt="Pyramid Structure">
 
 # Pyramid Structure
 
@@ -17,7 +17,7 @@ The diagram above is drawn from [examples/showcase.yaml](examples/showcase.yaml)
 ## Syntax
 
 ```yaml
-direction: right            # down (top-down pyramid, default) / right (left-to-right logic tree)
+direction: right            # Optional. Layout: down (top-down pyramid, default) / right (left-to-right logic tree)
 skin: note                  # Optional. Shape: note / slide / minimal / sketch / pen / branch / print (defaults to the skin in settings)
 mode: auto                  # Optional. Colors: auto / light / dark (defaults to the mode in settings)
 corner: auto                # Optional. Corners: auto / round / square (defaults to the corner shape in settings)
@@ -43,6 +43,18 @@ Text with line breaks can be written with `|`. Indent the body deeper than the k
         First line       # start to the right of the "m" in message
         　Indented line  # a leading full-width space (U+3000) is kept as is
 ```
+
+## Direction
+
+`direction:` sets which way the tree grows from the root (the conclusion).
+
+| Direction | Layout | Good for |
+|---|---|---|
+| `down` | The root at the top, children below it, siblings side by side (default) | The classic pyramid shape; trees that are deep but not very wide, such as a conclusion with 3 or 4 key points |
+| `right` | The root on the left, children to its right, siblings stacked top to bottom | Logic trees and issue trees with many leaves or long text, which stay readable in a narrow note |
+
+In both directions, nodes at the same depth get the same size. In `down` the text wraps at a narrower width, because siblings share the width of the note.
+A diagram wider than the note scrolls horizontally, and is first shown with the root in view. When a `down` diagram gets very wide, switching to `right` is usually easier to read (the [example](#example) above uses `right` for this reason).
 
 ## Skins and modes
 

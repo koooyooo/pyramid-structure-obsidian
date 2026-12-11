@@ -61,7 +61,7 @@ export class PyramidSettingTab extends PluginSettingTab {
     this.dropdown(t.defaultCorner, t.corners, s.defaultCorner, (v) => (s.defaultCorner = v));
     new Setting(containerEl)
       .setName(t.highlightRoot[0])
-      .setDesc(t.highlightRoot[1])
+      .setDesc(formatDesc(t.highlightRoot[1]))
       .addToggle((toggle) =>
         toggle.setValue(s.highlightRoot).onChange(async (v) => {
           s.highlightRoot = v;
@@ -82,7 +82,7 @@ export class PyramidSettingTab extends PluginSettingTab {
   ): void {
     new Setting(this.containerEl)
       .setName(name)
-      .setDesc(desc)
+      .setDesc(formatDesc(desc))
       .addDropdown((d) => {
         for (const [k, label] of Object.entries(labels) as [T, string][]) d.addOption(k, label);
         d.setValue(value).onChange(async (v) => {
@@ -91,4 +91,15 @@ export class PyramidSettingTab extends PluginSettingTab {
         });
       });
   }
+}
+
+/** Renders backtick-wrapped spans in setting descriptions as inline `<code>` elements. */
+function formatDesc(text: string): DocumentFragment {
+  return createFragment((frag) => {
+    text.split(/`([^`]+)`/).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2 === 1) frag.createEl("code", { text: part });
+      else frag.appendText(part);
+    });
+  });
 }

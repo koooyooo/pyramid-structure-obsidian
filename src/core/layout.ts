@@ -96,15 +96,18 @@ export function layoutPyramid(doc: PyramidDoc, measure: MeasureText, opts: Layou
     const issueLines = issue ? wrapText(issue.text, maxTextWidth - M.issueLabelW, issueFontCss, measure) : [];
     const messageLines = message ? wrapText(message.text, maxTextWidth, msgFontCss, measure) : [];
 
+    const badgeH = opts.showHiddenBadges && hiddenCount > 0 ? M.badgeFont.lineHeight + 2 : 0;
+    const badgeW = badgeH > 0 ? measure(`+${hiddenCount} hidden`, cssFont(M.badgeFont, opts.fontFamily)) : 0;
+
     const textW = Math.max(
       0,
+      badgeW,
       ...issueLines.map((l) => measure(l, issueFontCss) + M.issueLabelW),
       ...messageLines.map((l) => measure(l, msgFontCss)),
     );
 
     const issueBandH = issueLines.length ? issueLines.length * M.issueFont.lineHeight + M.padY * 1.5 : 0;
     const messageH = messageLines.length ? messageLines.length * messageFont.lineHeight + M.padY * 2 : 0;
-    const badgeH = opts.showHiddenBadges && hiddenCount > 0 ? M.badgeFont.lineHeight + 2 : 0;
 
     const node: LaidOutNode = {
       source: n,

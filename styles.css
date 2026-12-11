@@ -12,11 +12,18 @@
   min-width: 0;
 }
 
+.pyramid-theme-probe {
+  display: none;
+  font-family: var(--font-text);
+}
+
 .pyramid-toolbar {
   position: absolute;
   top: 4px;
   right: 4px;
   z-index: 1;
+  display: flex;
+  gap: 2px;
   opacity: 0;
   transition: opacity 120ms ease-in-out;
 }
@@ -25,11 +32,6 @@
 .pyramid-toolbar:focus-within,
 .is-mobile .pyramid-toolbar {
   opacity: 1;
-}
-
-.pyramid-toolbar {
-  display: flex;
-  gap: 2px;
 }
 
 /* The edit button only makes sense in Live Preview (not in Reading view or exports). */

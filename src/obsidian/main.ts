@@ -125,6 +125,7 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
 
     if (result.svg) {
       const toolbar = root.createDiv({ cls: "pyramid-toolbar" });
+      toolbar.addEventListener("mousedown", (evt) => evt.stopPropagation());
       // Live Preview only: there is no hover on touch screens, and a tap on the diagram does not
       // open the source, so offer a button that puts the cursor into the block's YAML.
       const editBtn = toolbar.createEl("button", { cls: "clickable-icon pyramid-edit", attr: { "aria-label": uiText().editSource } });
@@ -136,7 +137,11 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
       });
       const copyBtn = toolbar.createEl("button", { cls: "clickable-icon", attr: { "aria-label": uiText().copyAsPng } });
       setIcon(copyBtn, "image");
-      copyBtn.addEventListener("click", () => void this.copyPng(source));
+      copyBtn.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        evt.stopPropagation();
+        void this.copyPng(source);
+      });
 
       const host = root.createDiv({ cls: `pyramid-svg-host is-skin-${result.skin} is-mode-${result.mode}` + (stale ? " is-stale" : "") });
       const svgEl = new DOMParser().parseFromString(result.svg, "image/svg+xml").documentElement;

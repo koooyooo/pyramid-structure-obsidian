@@ -170,6 +170,15 @@ describe("layoutPyramid", () => {
     expect(layout.root.badgeH).toBe(0);
   });
 
+  it("widens a short node enough to fit its hidden badge", () => {
+    const shortDoc = parsePyramid("direction: right\nroot:\n  message: A\n  children:\n    - message: B\n      hidden: true\n").doc!;
+    const shown = layoutPyramid(shortDoc, approxMeasure, opts);
+    const hidden = layoutPyramid(shortDoc, approxMeasure, { ...opts, showHiddenBadges: false });
+    const badgeW = approxMeasure("+1 hidden", "400 11px sans-serif");
+    expect(shown.root.w).toBeGreaterThanOrEqual(Math.ceil(badgeW) + 24);
+    expect(hidden.root.w).toBeLessThan(shown.root.w);
+  });
+
   it("gives every node in a column the same width and x", () => {
     const layout = layoutPyramid(doc!, approxMeasure, opts);
     const col1 = layout.all.filter((n) => n.depth === 1);
