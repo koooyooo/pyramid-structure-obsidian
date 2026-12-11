@@ -1,0 +1,24 @@
+direction: right
+root:
+  issue: Should we launch a self-serve plan for small businesses next quarter?
+  message: Yes. Launch in Q3 as a limited release, and decide on a full rollout after 90 days
+  children:
+    - issue: Is the market worth it?
+      message: The small-business segment is large, growing, and underserved by our competitors
+      children:
+        - message: 48,000 target companies in our core regions ([[Industry census 2025]])
+        - message: Segment spending on our category grows 18% a year ([[Market sizing]])
+        - message: 2 of 3 main competitors only sell through a sales team ([[Competitor teardown]])
+    - issue: Can we win?
+      message: Our product already works for small teams without a sales-led setup
+      children:
+        - message: 31% of inbound trials come from companies under 50 people ([[Trial funnel Q2]])
+        - message: Trial users who finish onboarding in a day convert at 2.4x
+        - message: Setup takes 20 minutes with the new templates
+    - issue: Does it pay off?
+      message: Payback within 14 months, even with conservative conversion (see [[Payback model]])
+      children:
+        - message: "CAC: $380 (paid search + content), vs. $9,200 for sales-led ([[Unit economics]])"
+        - message: "Gross margin: 78% at $49 per seat per month"
+        - message: Break-even at 1,100 paying accounts
+    - issue: Can support handle the volume?

@@ -47,7 +47,7 @@ export function parsePyramid(source: string): ParseResult {
     return { diagnostics };
   }
 
-  let direction: Direction = "right";
+  let direction: Direction = "down";
   let skin: SkinName | undefined;
   let mode: ModeName | undefined;
   let corner: CornerName | undefined;

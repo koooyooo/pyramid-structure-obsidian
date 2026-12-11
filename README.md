@@ -6,10 +6,18 @@ English | [日本語](README_ja.md)
 
 An Obsidian plugin that draws a Minto-style pyramid structure (logic tree) as an SVG from YAML written in a ```` ```pyramid ```` code block.
 
+## Example
+
+A decision written as a pyramid: the conclusion on the left, the questions it answers in the middle, and the evidence on the right. The underlined text is an Obsidian link (`[[Note]]`) that opens the source note in Obsidian. The dashed box is a question that is still open.
+
+![A pyramid structure for the decision to launch a self-serve plan](images/showcase.svg)
+
+The diagram above is drawn from [examples/showcase.yaml](examples/showcase.yaml).
+
 ## Syntax
 
 ```yaml
-direction: right            # right (left-to-right logic tree) / down (top-down pyramid)
+direction: right            # down (top-down pyramid, default) / right (left-to-right logic tree)
 skin: note                  # Optional. Shape: note / slide / minimal / sketch / pen / branch / print (defaults to the skin in settings)
 mode: auto                  # Optional. Colors: auto / light / dark (defaults to the mode in settings)
 corner: auto                # Optional. Corners: auto / round / square (defaults to the corner shape in settings)
@@ -71,7 +79,7 @@ It has no effect on `minimal` (no borders) or on `sketch` / `pen` (hand-drawn li
 ## What the prototype can do
 
 - Renders `pyramid` code blocks (`issue` / `message` / `children` / `hidden`)
-- Automatic tree layout left-to-right (`right`) or top-down (`down`): node sizes are aligned per depth, with line wrapping for Japanese text including simple kinsoku (line-break rules)
+- Automatic tree layout top-down (`down`, the default) or left-to-right (`right`): node sizes are aligned per depth, with line wrapping for Japanese text including simple kinsoku (line-break rules)
 - Diagrams wider than the note scroll horizontally (the overflowing edge fades out, and the view first scrolls to show the conclusion node)
 - While the YAML is half-written and invalid, the last diagram that rendered is shown faded, with the error line pointed out (for tab indentation or an under-indented `|` body, how to fix it is explained in Japanese)
 - Obsidian internal links in `issue` / `message` (`[[Note]]` / `[[Note|Alias]]` / `[[Note#Heading]]`) are shown as links

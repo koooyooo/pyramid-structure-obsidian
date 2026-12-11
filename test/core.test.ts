@@ -486,7 +486,7 @@ describe("wikilinks", () => {
   });
 
   it("renders links as tspans with data-href and wraps by the label, not the raw syntax", () => {
-    const src = "root:\n  issue: \"[[問い]]は？\"\n  message: \"[[調査レポート|レポート]]によれば A & B\"\n";
+    const src = "direction: right\nroot:\n  issue: \"[[問い]]は？\"\n  message: \"[[調査レポート|レポート]]によれば A & B\"\n";
     const { svg } = renderPyramid(src, { theme: LIGHT_THEME, measure: approxMeasure, showHiddenBadges: true });
     expect(svg).toContain(`<tspan class="pyramid-link" data-href="調査レポート"`);
     expect(svg).toContain(`>レポート</tspan>によれば A &amp; B</text>`);
@@ -509,5 +509,13 @@ describe("wikilinks at the start of a YAML value", () => {
 
   it("leaves quoted values and other keys alone", () => {
     expect(quoteLeadingWikiLinks(`  message: "[[a]]"\n  other: [[a]]`)).toBe(`  message: "[[a]]"\n  other: [[a]]`);
+  });
+});
+
+describe("direction default", () => {
+  it("is down when direction is omitted", () => {
+    const { doc, diagnostics } = parsePyramid("root:\n  message: A\n");
+    expect(diagnostics).toEqual([]);
+    expect(doc?.direction).toBe("down");
   });
 });

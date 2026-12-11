@@ -40,6 +40,3 @@ uninstall: check-vault
 	@if [ -L "$(PLUGIN_DIR)" ]; then rm "$(PLUGIN_DIR)"; \
 	elif [ -d "$(PLUGIN_DIR)" ]; then rm -f $(addprefix "$(PLUGIN_DIR)"/,$(FILES)) "$(PLUGIN_DIR)/data.json"; rmdir "$(PLUGIN_DIR)"; fi
 	@echo "Removed $(PLUGIN_DIR)"
-
-# Maintainer-only publish targets; publish.mk is not part of the public export.
--include publish.mk
