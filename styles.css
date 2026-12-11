@@ -75,6 +75,11 @@
   max-width: none;
 }
 
+/* In Live Preview a click on the diagram opens its YAML. */
+.markdown-source-view .pyramid-svg-host {
+  cursor: text;
+}
+
 .pyramid-svg-host .pyramid-link {
   cursor: var(--cursor-link, pointer);
 }

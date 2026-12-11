@@ -164,7 +164,14 @@ class PyramidBlock extends MarkdownRenderChild implements HoverParent {
     host.addEventListener("mousedown", (evt) => {
       if (linkAt(evt.target)) evt.stopPropagation();
     });
-    host.addEventListener("click", (evt) => open(evt, Keymap.isModEvent(evt)));
+    host.addEventListener("click", (evt) => {
+      if (linkAt(evt.target)) return open(evt, Keymap.isModEvent(evt));
+      // A click (or tap) elsewhere on the diagram opens its YAML, like other Live Preview blocks.
+      // Not after selecting text by dragging; a swipe that scrolls never fires click.
+      if (!(window.getSelection()?.isCollapsed ?? true)) return;
+      evt.preventDefault();
+      this.editSource();
+    });
     host.addEventListener("auxclick", (evt) => {
       if (evt.button === 1) open(evt, true);
     });

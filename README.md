@@ -90,6 +90,7 @@ It has no effect on `minimal` (no borders) or on `sketch` / `pen` (hand-drawn li
 - Turn the emphasis on the root (conclusion) on or off (with `highlightRoot:`, or "Emphasize the root" in settings). When off, the root is drawn with the same border as the other nodes
 - A setting to use a different skin and mode only when copying as PNG (e.g. work in dark mode but copy with light, exporting on a white background)
 - A button at the top right of the block copies the diagram to the clipboard as PNG (without the `+N hidden` badges)
+- In Live Preview, click the diagram (or the `</>` button at the top right) to show and edit its YAML. On phones and tablets the buttons are always shown
 - The settings, notices and error messages are in English, or in Japanese when Obsidian is set to Japanese
 
 ## Network use and privacy
