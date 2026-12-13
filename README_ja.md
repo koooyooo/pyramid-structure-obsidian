@@ -25,7 +25,7 @@ root:
 ```
 ````
 
-囲みはシングルクオート（`'''`）ではなくバッククオートです。言語名も `pyramid` にしてください（```` ```yaml ```` のブロックは描画されません）。ブロックの中身は YAML で、次のように書きます。
+囲みはシングルクオート（`'''`）ではなくバッククオートです。言語名も `pyramid` にしてください（```` ```yaml ```` のブロックは描画されません）。コマンドパレット（**Pyramid Structure: テンプレートを挿入**）やエディタの右クリックメニュー（**ピラミッドのテンプレートを挿入**）から、カーソル位置にひな形のブロックを挿入することもできます。ブロックの中身は YAML で、次のように書きます。
 
 ```yaml
 direction: right            # 省略可。向き：down（上→下のピラミッド、既定） / right（左→右のロジックツリー）
@@ -102,6 +102,7 @@ root:
 ## 機能
 
 - `pyramid` コードブロックの描画（`issue` / `message` / `children` / `hidden`）
+- コマンドパレット（**Pyramid Structure: テンプレートを挿入**）またはエディタの右クリックメニュー（**ピラミッドのテンプレートを挿入**）で、カーソル位置にひな形の `pyramid` ブロックを挿入
 - 上→下（`down`、既定）／左→右（`right`）のツリー自動レイアウト（深さごとにサイズをそろえる、日本語の折り返し・簡易禁則）
 - ノート幅を超える図は横スクロール（はみ出している側の端をフェード表示、初回は結論ノードが見える位置に合わせる）
 - 書きかけで不正な YAML のときは、直前に描画できた図を薄く表示し、エラー行を示す（タブでの字下げや `|` の本文の字下げ不足は、直し方を表示）
@@ -122,23 +123,23 @@ root:
 
 ## インストール
 
-コミュニティプラグインにはまだ登録していません。BRAT を使う方法（おすすめ。デスクトップでもスマホでも使え、更新も自動）か、GitHub Releases から手でファイルを置く方法でインストールしてください。
-
-### BRAT を使う（おすすめ）
-
-[BRAT](https://github.com/TfTHacker/obsidian42-brat)（Beta Reviewers Auto-update Tester）は、GitHub のリポジトリから直接プラグインを入れるためのプラグインです。
+### コミュニティプラグインから（おすすめ）
 
 1. Obsidian の **設定 → コミュニティプラグイン** を開き、**制限モード** がオンならオフにします。
-2. **閲覧** から **BRAT**（作者 TfTHacker）を検索し、**インストール** して **有効化** します。
-3. **設定 → BRAT** を開き、**Add Beta plugin** を選びます。
-4. リポジトリに `koooyooo/pyramid-structure-obsidian`（または `https://github.com/koooyooo/pyramid-structure-obsidian`）を入力し、バージョンは最新のまま、**Enable after installing the plugin** をオンにします。
-5. **Add Plugin** を選びます。**設定 → コミュニティプラグイン** に「Pyramid Structure」が表示されるので、有効になっていなければ有効にします。
+2. **閲覧** から **Pyramid Structure** を検索し、**インストール** して **有効化** します。
+
+デスクトップでもスマホ・タブレットでも使えます。
+
+### BRAT を使う（プレリリースを試す場合）
+
+プレリリース（`x.y.z-beta.N`）を試したいときは、[BRAT](https://github.com/TfTHacker/obsidian42-brat)（Beta Reviewers Auto-update Tester）で導入できます。
+
+1. Obsidian の **設定 → コミュニティプラグイン → 閲覧** から **BRAT**（作者 TfTHacker）を検索し、**インストール** して **有効化** します。
+2. **設定 → BRAT** を開き、**Add Beta plugin** を選びます。
+3. リポジトリに `koooyooo/pyramid-structure-obsidian` を入力し、試したいプレリリース版を選んで、**Enable after installing the plugin** をオンにします。
+4. **Add Plugin** を選びます。
 
 更新：**設定 → BRAT** で Obsidian の起動時に更新を確認するよう設定できます。コマンドパレットから **BRAT: Check for updates to all beta plugins and UPDATE** を実行しても更新できます。
-
-スマホ・タブレットでも手順は同じです。端末ごとに BRAT を入れるか、Obsidian Sync などで `.obsidian/plugins` フォルダを同期してください。
-
-プレリリース（`x.y.z-beta.N`）を試すときは、手順 4 で最新版の代わりにそのバージョンを選びます。
 
 ### GitHub Releases から
 
@@ -147,6 +148,10 @@ root:
 3. Obsidian を再読み込みし、設定 → コミュニティプラグインで「Pyramid Structure」を有効にします。
 
 更新するときは、新しいリリースの 3 ファイルで置き換えてください。設定（`data.json`）はそのまま残ります。
+
+## フィードバック
+
+不具合の報告や機能のご要望は [GitHub Issues](https://github.com/koooyooo/pyramid-structure-obsidian/issues) へお寄せください。「スライド形式で書き出したい」「論理構造をチェックしたい」といった、普段の使い方に合わせたご提案も歓迎します。
 
 ## 開発
 

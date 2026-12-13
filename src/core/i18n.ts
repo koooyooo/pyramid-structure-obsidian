@@ -81,3 +81,48 @@ const JA: ParseMessages = {
 export function parseMessages(lang: Lang = "en"): ParseMessages {
   return lang === "ja" ? JA : EN;
 }
+
+const TEMPLATE_EN = [
+  "# direction: down          # down (top-down) / right (left-to-right)",
+  "# skin: note               # note / slide / minimal / sketch / pen / branch / print",
+  "# mode: auto               # auto / light / dark",
+  "# corner: auto             # auto / round / square",
+  "# highlightRoot: true      # true / false",
+  "root:",
+  "  issue: Key question",
+  "  message: Main conclusion",
+  "  children:",
+  "    - issue: Supporting question 1",
+  "      message: Key point 1",
+  "      children:",
+  "        - message: Evidence or fact",
+  "    - issue: Supporting question 2",
+  "      message: Key point 2",
+  "      # hidden: true       # Hide this node and its descendants",
+  "    - issue: Open question (issue only)",
+].join("\n");
+
+const TEMPLATE_JA = [
+  "# direction: down          # down（上→下）/ right（左→右）",
+  "# skin: note               # note / slide / minimal / sketch / pen / branch / print",
+  "# mode: auto               # auto / light / dark",
+  "# corner: auto             # auto / round / square",
+  "# highlightRoot: true      # true / false",
+  "root:",
+  "  issue: 中心となる問い",
+  "  message: 結論",
+  "  children:",
+  "    - issue: 論点 1",
+  "      message: 主張 1",
+  "      children:",
+  "        - message: 根拠・ファクト",
+  "    - issue: 論点 2",
+  "      message: 主張 2",
+  "      # hidden: true       # 子孫ごと非表示にする",
+  "    - issue: 未回答の問い（issue のみで点線）",
+].join("\n");
+
+/** Minimal starter YAML inserted by the "Insert template" command. */
+export function pyramidTemplate(lang: Lang = "en"): string {
+  return lang === "ja" ? TEMPLATE_JA : TEMPLATE_EN;
+}

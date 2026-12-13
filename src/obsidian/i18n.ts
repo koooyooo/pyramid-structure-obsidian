@@ -20,6 +20,8 @@ export interface UiText {
   exportMode: [name: string, desc: string];
   copyAsPng: string;
   editSource: string;
+  insertTemplate: string;
+  insertTemplateMenu: string;
   copied: string;
   copyFailed(reason: string): string;
   staleNotice: string;
@@ -72,6 +74,8 @@ const EN: UiText = {
   exportMode: ["Mode for PNG copies", "Choose Light to paste on a white background even while working in dark mode."],
   copyAsPng: "Copy as PNG",
   editSource: "Edit the YAML",
+  insertTemplate: "Insert template",
+  insertTemplateMenu: "Insert pyramid template",
   copied: "Pyramid: copied the PNG to the clipboard",
   copyFailed: (reason) => `Pyramid: copy failed (${reason})`,
   staleNotice: "The YAML has errors, so the last diagram that rendered is shown.",
@@ -124,6 +128,8 @@ const JA: UiText = {
   exportMode: ["PNG コピー時のモード", "ダークモードで作業していても白背景で貼り付けたいときは Light を選んでください。"],
   copyAsPng: "PNG としてコピー",
   editSource: "YAML を編集",
+  insertTemplate: "テンプレートを挿入",
+  insertTemplateMenu: "ピラミッドのテンプレートを挿入",
   copied: "Pyramid: PNG をクリップボードにコピーしました",
   copyFailed: (reason) => `Pyramid: コピーに失敗しました（${reason}）`,
   staleNotice: "YAML にエラーがあるため、直前に描画できた図を表示しています。",

@@ -6,12 +6,13 @@ import {
   Notice,
   Plugin,
   setIcon,
+  type Editor,
   type HoverParent,
   type HoverPopover,
   type MarkdownPostProcessorContext,
   type PaneType,
 } from "obsidian";
-import { renderPyramid, type Diagnostic, type ModeName, type SkinName } from "../core";
+import { pyramidTemplate, renderPyramid, type Diagnostic, type ModeName, type SkinName } from "../core";
 import { currentLang, uiText } from "./i18n";
 import { canvasMeasure, copySvgAsPng, readTheme } from "./env";
 import { PyramidSettingTab, sanitizeSettings, type PyramidSettings } from "./settings";
@@ -30,6 +31,21 @@ export default class PyramidPlugin extends Plugin {
     this.settings = sanitizeSettings(await this.loadData());
     this.addSettingTab(new PyramidSettingTab(this.app, this));
     this.registerHoverLinkSource(HOVER_SOURCE, { display: "Pyramid Structure", defaultMod: true });
+    this.addCommand({
+      id: "insert-template",
+      name: uiText().insertTemplate,
+      editorCallback: (editor) => insertTemplate(editor),
+    });
+    this.registerEvent(
+      this.app.workspace.on("editor-menu", (menu, editor) => {
+        menu.addItem((item) =>
+          item
+            .setTitle(uiText().insertTemplateMenu)
+            .setIcon("network")
+            .onClick(() => insertTemplate(editor)),
+        );
+      }),
+    );
     this.registerMarkdownCodeBlockProcessor("pyramid", (source, el, ctx) => {
       ctx.addChild(new PyramidBlock(el, source, this, blockKey(el, ctx), ctx));
     });
@@ -53,6 +69,26 @@ export default class PyramidPlugin extends Plugin {
 function blockKey(el: HTMLElement, ctx: MarkdownPostProcessorContext): string | undefined {
   const info = ctx.getSectionInfo(el);
   return info ? `${ctx.sourcePath}#${info.lineStart}` : undefined;
+}
+
+/** Inserts a starter ```pyramid block at the cursor and selects the root's issue placeholder. */
+function insertTemplate(editor: Editor): void {
+  const from = editor.getCursor("from");
+  const to = editor.getCursor("to");
+  const before = editor.getLine(from.line).slice(0, from.ch);
+  const after = editor.getLine(to.line).slice(to.ch);
+  const prefix = before.length > 0 ? "\n" : "";
+  const suffix = after.length > 0 ? "\n" : "";
+  const body = pyramidTemplate(currentLang());
+  const block = `${prefix}\`\`\`pyramid\n${body}\n\`\`\`${suffix}`;
+  editor.replaceRange(block, from, to);
+
+  const lines = body.split("\n");
+  const issueIdx = lines.findIndex((l) => l.startsWith("  issue: "));
+  if (issueIdx >= 0) {
+    const line = from.line + (prefix ? 1 : 0) + 1 + issueIdx;
+    editor.setSelection({ line, ch: "  issue: ".length }, { line, ch: lines[issueIdx].length });
+  }
 }
 
 class PyramidBlock extends MarkdownRenderChild implements HoverParent {

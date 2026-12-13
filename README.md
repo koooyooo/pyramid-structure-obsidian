@@ -25,7 +25,7 @@ root:
 ```
 ````
 
-The fences must be backticks, not single quotes (`'''`), and the language must be `pyramid` (a ```` ```yaml ```` block is not drawn). Everything inside the block is YAML:
+The fences must be backticks, not single quotes (`'''`), and the language must be `pyramid` (a ```` ```yaml ```` block is not drawn). You can also insert a starter block at the cursor from the command palette (**Pyramid Structure: Insert template**) or the editor's right-click menu (**Insert pyramid template**). Everything inside the block is YAML:
 
 ```yaml
 direction: right            # Optional. Layout: down (top-down pyramid, default) / right (left-to-right logic tree)
@@ -102,6 +102,7 @@ It has no effect on `minimal` (no borders) or on `sketch` / `pen` (hand-drawn li
 ## Features
 
 - Renders `pyramid` code blocks (`issue` / `message` / `children` / `hidden`)
+- Insert a starter `pyramid` block at the cursor via the command palette (**Pyramid Structure: Insert template**) or the editor's right-click menu (**Insert pyramid template**)
 - Automatic tree layout top-down (`down`, the default) or left-to-right (`right`): node sizes are aligned per depth, with line wrapping for Japanese text including simple kinsoku (line-break rules)
 - Diagrams wider than the note scroll horizontally (the overflowing edge fades out, and the view first scrolls to show the conclusion node)
 - While the YAML is half-written and invalid, the last diagram that rendered is shown faded, with the error line pointed out (for tab indentation or an under-indented `|` body, how to fix it is explained)
@@ -122,23 +123,23 @@ The plugin works entirely offline. It makes no network requests and sends no tel
 
 ## Installation
 
-The plugin is not in Community plugins yet. Install it with BRAT (recommended; works on desktop and mobile, and keeps the plugin up to date) or from GitHub Releases by hand.
-
-### With BRAT (recommended)
-
-[BRAT](https://github.com/TfTHacker/obsidian42-brat) (Beta Reviewers Auto-update Tester) installs plugins straight from a GitHub repository.
+### From Community plugins (recommended)
 
 1. In Obsidian, open **Settings → Community plugins** and turn off **Restricted mode** if it is on.
-2. Select **Browse**, search for **BRAT** (by TfTHacker), then **Install** and **Enable** it.
-3. Open **Settings → BRAT** and select **Add Beta plugin**.
-4. Enter the repository `koooyooo/pyramid-structure-obsidian` (or `https://github.com/koooyooo/pyramid-structure-obsidian`), keep the latest version selected, and turn on **Enable after installing the plugin**.
-5. Select **Add Plugin**. "Pyramid Structure" now appears under **Settings → Community plugins**; enable it there if it is not enabled yet.
+2. Select **Browse**, search for **Pyramid Structure**, then **Install** and **Enable** it.
+
+Works on desktop and mobile.
+
+### With BRAT (for pre-releases)
+
+To try a pre-release (`x.y.z-beta.N`), install it with [BRAT](https://github.com/TfTHacker/obsidian42-brat) (Beta Reviewers Auto-update Tester):
+
+1. In Obsidian, open **Settings → Community plugins**, select **Browse**, search for **BRAT** (by TfTHacker), then **Install** and **Enable** it.
+2. Open **Settings → BRAT** and select **Add Beta plugin**.
+3. Enter the repository `koooyooo/pyramid-structure-obsidian`, pick the pre-release version you want to try, and turn on **Enable after installing the plugin**.
+4. Select **Add Plugin**.
 
 Updates: BRAT can check for updates when Obsidian starts (an option in **Settings → BRAT**), or run the command **BRAT: Check for updates to all beta plugins and UPDATE** from the command palette.
-
-On a phone or tablet the steps are the same. Install BRAT on each device, or sync the `.obsidian/plugins` folder with Obsidian Sync or your own sync.
-
-To try a pre-release (`x.y.z-beta.N`), pick that version in step 4 instead of the latest one.
 
 ### From GitHub Releases
 
@@ -147,6 +148,10 @@ To try a pre-release (`x.y.z-beta.N`), pick that version in step 4 instead of th
 3. Reload Obsidian and enable "Pyramid Structure" under Settings → Community plugins.
 
 To update, replace the three files with the ones from the new release. Your settings (`data.json`) are kept.
+
+## Feedback
+
+Bug reports and feature requests are welcome on [GitHub Issues](https://github.com/koooyooo/pyramid-structure-obsidian/issues). If there are workflows you would like supported (such as slide export, structure checks, or additional syntax), feel free to open an issue.
 
 ## Development
 

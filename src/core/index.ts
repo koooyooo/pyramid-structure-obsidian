@@ -6,7 +6,7 @@ import { applyCorner, PALETTES, resolveSkin } from "./skin";
 import type { CornerName, Diagnostic, MeasureText, ModeName, SkinName, Theme } from "./types";
 
 export * from "./types";
-export { parseMessages, toLang, type Lang, type ParseMessages } from "./i18n";
+export { parseMessages, pyramidTemplate, toLang, type Lang, type ParseMessages } from "./i18n";
 export { parsePyramid, quoteLeadingWikiLinks } from "./parse";
 export { layoutPyramid, METRICS } from "./layout";
 export { renderSvg, type RenderSvgOptions } from "./render";

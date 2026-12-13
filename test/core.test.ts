@@ -4,6 +4,7 @@ import {
   layoutPyramid,
   LIGHT_THEME,
   parsePyramid,
+  pyramidTemplate,
   renderPyramid,
   isDarkColor,
   PALETTES,
@@ -569,5 +570,29 @@ describe("numbers with thousands separators", () => {
     expect(tokenize("月額 4,900 円")).toContain("4,900 ");
     expect(tokenize("1,100社")).toContain("1,100");
     expect(tokenize("a, b")).toEqual(["a, ", "b"]);
+  });
+});
+
+describe("pyramidTemplate", () => {
+  it("produces valid YAML that renders cleanly in both English and Japanese", () => {
+    for (const lang of ["en", "ja"] as const) {
+      const yaml = pyramidTemplate(lang);
+      const { doc, diagnostics } = parsePyramid(yaml, lang);
+      expect(diagnostics).toEqual([]);
+      expect(doc?.root.issue).toBeTruthy();
+      expect(doc?.root.message).toBeTruthy();
+      expect(doc?.root.children).toHaveLength(3);
+      expect(doc?.root.children[0].children).toHaveLength(1);
+      expect(doc?.root.children[2].issue).toBeTruthy();
+      expect(doc?.root.children[2].message).toBeUndefined();
+      const rendered = renderPyramid(yaml, {
+        theme: LIGHT_THEME,
+        measure: approxMeasure,
+        showHiddenBadges: true,
+        lang,
+      });
+      expect(rendered.svg).toContain("<svg");
+      expect(rendered.diagnostics).toEqual([]);
+    }
   });
 });
